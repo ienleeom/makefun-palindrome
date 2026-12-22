@@ -4,7 +4,7 @@ let text = fs.readFileSync('/input/'+inp,'utf8');
 if (text.charCodeAt(0)===0xFEFF) text=text.slice(1);
 const lines = text.split('\n');
 if (lines.length && lines[lines.length-1]==='') lines.pop();
-function longest /* v2 */(s:string):number{
+function longest /* v3 */(s:string):number{
   const n=s.length; if(!n) return 0;
   const d1=new Array(n).fill(0); let l=0,r=-1;
   for(let i=0;i<n;i++){let k=i>r?1:Math.min(d1[l+r-i],r-i+1); while(i-k>=0&&i+k<n&&s[i-k]===s[i+k])k++; d1[i]=k--; if(i+k>r){l=i-k;r=i+k;}}
